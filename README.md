@@ -14,7 +14,7 @@ A Desmos-like math equation editor component library for React. Build beautiful,
 ## Installation
 
 ```bash
-npm install mathex
+npm install mathex-editor
 ```
 
 ## Quick Start
