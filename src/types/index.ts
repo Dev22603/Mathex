@@ -11,7 +11,14 @@ export interface ButtonConfig {
   /** LaTeX string to insert when button is clicked */
   latex: string;
   /** Type of button for styling purposes */
-  type: 'symbol' | 'number' | 'operator' | 'function' | 'action' | 'letter' | 'variable';
+  type:
+    | 'symbol'
+    | 'number'
+    | 'operator'
+    | 'function'
+    | 'action'
+    | 'letter'
+    | 'variable';
   /** Button style (background color variant) */
   style?: 'white' | 'gray-light' | 'gray-medium' | 'gray-dark' | 'blue';
   /** Button size variant */
@@ -90,33 +97,4 @@ export interface ThemeConfig {
     buttonGap?: string;
     sectionGap?: string;
   };
-}
-
-/**
- * Cursor state within a math input
- */
-export interface CursorState {
-  /** Character index in the LaTeX string */
-  position: number;
-  /** Optional selection range */
-  selection?: {
-    start: number;
-    end: number;
-  };
-}
-
-/**
- * Internal state for a single MathInput component
- */
-export interface MathInputState {
-  /** Unique identifier for this input */
-  id: string;
-  /** Current LaTeX string */
-  latex: string;
-  /** Cursor state */
-  cursor: CursorState;
-  /** Whether this input is focused */
-  focused: boolean;
-  /** Any rendering error */
-  error: Error | null;
 }

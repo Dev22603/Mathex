@@ -17,12 +17,12 @@
 
 /* Dark theme overrides for keyboard */
 [data-theme='dark'] {
-  --dcg-accent-color: #5B9CFF;
-  --dcg-accent-color-shaded-10: #4A8AE8;
-  --dcg-accent-color-shaded-20: #3978D1;
-  --dcg-custom-background-color: #2D2D2D;
-  --dcg-custom-background-color-shaded: #1E1E1E;
-  --dcg-custom-text-color: #FFFFFF;
+  --dcg-accent-color: #5b9cff;
+  --dcg-accent-color-shaded-10: #4a8ae8;
+  --dcg-accent-color-shaded-20: #3978d1;
+  --dcg-custom-background-color: #2d2d2d;
+  --dcg-custom-background-color-shaded: #1e1e1e;
+  --dcg-custom-text-color: #ffffff;
 }
 
 /* ============================================
@@ -34,7 +34,9 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -68,7 +70,9 @@
   border-radius: 5px;
   border: 1px solid #ccc;
   background: linear-gradient(#f6f6f6, #f0f0f0);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25), inset 0 -1px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px rgba(0, 0, 0, 0.02);
   transition: background 0.2s;
 }
 
@@ -116,7 +120,9 @@
   border: 1px solid #ccc;
   border-bottom: none;
   background: linear-gradient(#f6f6f6, #f0f0f0);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25), inset 0 -1px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px rgba(0, 0, 0, 0.02);
   transition: background 0.2s;
 }
 
@@ -201,8 +207,8 @@
    ============================================ */
 .dcg-keypad-btn-container {
   position: relative;
-  width: 60px;
-  height: 50px;
+  width: var(--math-button-width, 60px);
+  height: var(--math-button-height, 50px);
   flex-shrink: 0;
 }
 
@@ -231,9 +237,11 @@
   padding: 0;
   border-radius: 5px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--math-button-font-size, 16px);
   font-family: inherit;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -250,7 +258,9 @@
    ============================================ */
 .dcg-keypad-btn.dcg-btn-white {
   color: var(--dcg-custom-text-color, #000);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.4), inset 0 -1px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px rgba(0, 0, 0, 0.02);
   background: linear-gradient(#fff, #f9f9f9);
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
@@ -271,7 +281,9 @@
    ============================================ */
 .dcg-keypad-btn.dcg-btn-light-gray {
   color: #000;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25), inset 0 -1px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px rgba(0, 0, 0, 0.02);
   background: linear-gradient(#f6f6f6, #f0f0f0);
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
@@ -295,7 +307,9 @@
   color: #fff;
   background: var(--dcg-accent-color, #2f72dc);
   border: 1px solid transparent;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), inset 0 -1px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 -1px rgba(0, 0, 0, 0.04);
 }
 
 .dcg-keypad-btn.dcg-btn-blue:hover {
@@ -350,7 +364,10 @@
   opacity: 0;
   visibility: hidden;
   transform: translateX(20px);
-  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s;
   z-index: 100;
 }
 
@@ -530,7 +547,9 @@
 
 .dcg-dual-primary,
 .dcg-dual-secondary {
-  transition: opacity 0.15s ease, filter 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    filter 0.15s ease;
 }
 
 /* Clear/active state - fully visible */
@@ -554,20 +573,20 @@
    ============================================ */
 [data-theme='dark'] .dcg-show-keypad,
 [data-theme='dark'] .dcg-minimize-keypad {
-  background: linear-gradient(#3D3D3D, #2D2D2D);
+  background: linear-gradient(#3d3d3d, #2d2d2d);
   border-color: #555555;
   color: var(--dcg-custom-text-color);
 }
 
 [data-theme='dark'] .dcg-show-keypad:hover,
 [data-theme='dark'] .dcg-minimize-keypad:hover {
-  background: #4D4D4D;
+  background: #4d4d4d;
   border-color: #666666;
 }
 
 [data-theme='dark'] .dcg-show-keypad:active,
 [data-theme='dark'] .dcg-minimize-keypad:active {
-  background: #3D3D3D;
+  background: #3d3d3d;
   border-color: #444444;
 }
 
@@ -577,35 +596,35 @@
 }
 
 [data-theme='dark'] .dcg-keypad-btn.dcg-btn-white {
-  background: linear-gradient(#3D3D3D, #2D2D2D);
+  background: linear-gradient(#3d3d3d, #2d2d2d);
   border-color: #555555;
   color: var(--dcg-custom-text-color);
 }
 
 [data-theme='dark'] .dcg-keypad-btn.dcg-btn-white:hover {
-  background: #4D4D4D;
+  background: #4d4d4d;
   border-color: #666666;
 }
 
 [data-theme='dark'] .dcg-keypad-btn.dcg-btn-white:active {
-  background: #3D3D3D;
+  background: #3d3d3d;
   border-color: #444444;
 }
 
 [data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray {
-  background: linear-gradient(#444444, #3D3D3D);
+  background: linear-gradient(#444444, #3d3d3d);
   border-color: #555555;
   color: var(--dcg-custom-text-color);
 }
 
 [data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray:hover {
-  background: #4D4D4D;
+  background: #4d4d4d;
   border-color: #666666;
 }
 
 [data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray:active,
 [data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray.dcg-active {
-  background: #3D3D3D;
+  background: #3d3d3d;
   border-color: #444444;
 }
 
@@ -616,7 +635,7 @@
 }
 
 [data-theme='dark'] .dcg-popover-interior::-webkit-scrollbar-track {
-  background: #1E1E1E;
+  background: #1e1e1e;
 }
 
 [data-theme='dark'] .dcg-popover-interior::-webkit-scrollbar-thumb {

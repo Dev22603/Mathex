@@ -5,20 +5,20 @@
 
 :root {
   /* Colors - Light Theme (Default) */
-  --math-primary-color: #2F7DEF;
-  --math-primary-hover: #1D6FDE;
-  --math-background: #FFFFFF;
-  --math-bg-light-gray: #F5F5F5;
-  --math-bg-gray: #E8E8E8;
-  --math-bg-hover: #F0F0F0;
-  --math-border-color: #D0D0D0;
-  --math-border-light: #E0E0E0;
+  --math-primary-color: #2f7def;
+  --math-primary-hover: #1d6fde;
+  --math-background: #ffffff;
+  --math-bg-light-gray: #f5f5f5;
+  --math-bg-gray: #e8e8e8;
+  --math-bg-hover: #f0f0f0;
+  --math-border-color: #d0d0d0;
+  --math-border-light: #e0e0e0;
   --math-text-color: #000000;
   --math-text-gray: #666666;
   --math-text-light: #999999;
-  --math-selection-bg: #C9E1FF;
-  --math-error-bg: #FFF3E0;
-  --math-warning-color: #FF9800;
+  --math-selection-bg: #c9e1ff;
+  --math-error-bg: #fff3e0;
+  --math-warning-color: #ff9800;
 
   /* Sizing */
   --math-font-size: 18px;
@@ -42,17 +42,17 @@
 
 /* Dark theme variables */
 [data-theme='dark'] {
-  --math-background: #1E1E1E;
-  --math-bg-light-gray: #2D2D2D;
-  --math-bg-gray: #3D3D3D;
-  --math-bg-hover: #4D4D4D;
+  --math-background: #1e1e1e;
+  --math-bg-light-gray: #2d2d2d;
+  --math-bg-gray: #3d3d3d;
+  --math-bg-hover: #4d4d4d;
   --math-border-color: #444444;
   --math-border-light: #555555;
-  --math-text-color: #FFFFFF;
-  --math-text-gray: #CCCCCC;
+  --math-text-color: #ffffff;
+  --math-text-gray: #cccccc;
   --math-text-light: #999999;
-  --math-selection-bg: #264F78;
-  --math-error-bg: #3E2723;
+  --math-selection-bg: #264f78;
+  --math-error-bg: #3e2723;
 }
 
 /* Base reset for Mathex components */
@@ -64,7 +64,8 @@
 .mathex-input,
 .mathex-keyboard {
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .mathex-input *,

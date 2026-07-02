@@ -17,10 +17,25 @@ A Desmos-like math equation editor component library for React. Build beautiful,
 npm install mathex-editor
 ```
 
+## Prerequisites
+
+Mathex uses [MathQuill](http://mathquill.com) for WYSIWYG math editing. MathQuill (and its jQuery dependency) must be loaded globally before your app renders — add these tags to your HTML:
+
+```html
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.css"
+/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.js"></script>
+```
+
 ## Quick Start
 
 ```tsx
-import { MathProvider, MathInput, MathKeyboard } from 'mathex';
+import { useState } from 'react';
+import { MathProvider, MathInput, MathKeyboard } from 'mathex-editor';
+import 'mathex-editor/dist/style.css';
 
 function App() {
   const [latex, setLatex] = useState('x^2 + 3x + 1');
@@ -87,14 +102,20 @@ function App() {
 You can customize the theme by providing a `ThemeConfig` object:
 
 ```tsx
-const customTheme = {
+import type { ThemeConfig } from 'mathex-editor';
+
+const customTheme: ThemeConfig = {
   colors: {
     primary: '#FF5722',
     background: '#FFF',
     text: '#000',
     border: '#CCC',
   },
-  // ... more customization options
+  sizing: {
+    fontSize: '18px',
+    buttonWidth: '60px',
+    buttonHeight: '50px',
+  },
 };
 
 <MathProvider theme={customTheme}>
@@ -102,6 +123,8 @@ const customTheme = {
   <MathKeyboard />
 </MathProvider>
 ```
+
+Any value you omit falls back to the light-theme default.
 
 ## Components
 
@@ -121,8 +144,11 @@ An input field for entering and displaying mathematical equations.
 - `value` - `string` - LaTeX string (controlled mode)
 - `defaultValue` - `string` - LaTeX string (uncontrolled mode)
 - `onChange` - `(latex: string) => void` - Callback when value changes
+- `id` - `string` - Unique identifier for this input
 - `placeholder` - `string` - Placeholder text
 - `disabled` - `boolean` - Disable input
+- `readOnly` - `boolean` - Make input read-only
+- `autoFocus` - `boolean` - Focus the input on mount
 - `className` - `string` - Additional CSS classes
 - `style` - `CSSProperties` - Inline styles
 - `onError` - `(error: Error) => void` - Error callback
@@ -132,7 +158,7 @@ An input field for entering and displaying mathematical equations.
 An on-screen keyboard for entering math symbols and functions.
 
 **Props:**
-- `isVisible` - `boolean` - Control keyboard visibility
+- `defaultVisible` - `boolean` - Whether the keyboard starts visible (default: `false`)
 - `onVisibilityChange` - `(visible: boolean) => void` - Visibility change callback
 - `className` - `string` - Additional CSS classes
 - `style` - `CSSProperties` - Inline styles
@@ -192,8 +218,8 @@ MIT
 
 ## Contributing
 
-Contributions welcome! Please open an issue or PR on [GitHub](https://github.com/yourusername/mathex).
+Contributions welcome! Please open an issue or PR on [GitHub](https://github.com/Dev22603/Mathex).
 
 ## Support
 
-For questions or issues, please visit our [GitHub Issues](https://github.com/yourusername/mathex/issues).
+For questions or issues, please visit our [GitHub Issues](https://github.com/Dev22603/Mathex/issues).

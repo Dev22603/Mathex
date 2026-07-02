@@ -17,6 +17,8 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'Mathex',
+      // Must match the "./dist/style.css" path declared in package.json exports
+      cssFileName: 'style',
       formats: ['es', 'cjs', 'umd'],
       fileName: (format) => {
         if (format === 'es') return 'mathex.js';
@@ -34,11 +36,6 @@ export default defineConfig({
           react: 'React',
           'react-dom': 'ReactDOM',
           'react/jsx-runtime': 'react/jsx-runtime',
-        },
-        // Preserve CSS
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.name === 'style.css') return 'style.css';
-          return assetInfo.name || '';
         },
       },
     },

@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { useMathContext } from '../MathProvider/MathProvider';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useMathContext } from '../MathProvider/MathContext';
 import {
   defaultLeftSection,
   defaultMiddleSection,
@@ -10,14 +10,6 @@ import {
 } from './keyboardData';
 import type { ButtonConfig, FunctionCategory } from '../../types';
 import './MathKeyboard.css';
-
-// Debug logging helper
-const DEBUG = false;
-const log = (component: string, action: string, data?: any) => {
-  if (DEBUG) {
-    console.log(`[${component}] ${action}`, data !== undefined ? data : '');
-  }
-};
 
 /**
  * Props for the MathKeyboard component
@@ -53,19 +45,22 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
   className = '',
   style,
 }) => {
-  // State
   const [isVisible, setIsVisible] = useState(defaultVisible);
   const [keyboardMode, setKeyboardMode] = useState<KeyboardMode>('default');
   const [isShiftActive, setIsShiftActive] = useState(false);
   const [isFunctionsOpen, setIsFunctionsOpen] = useState(false);
 
-  // Refs
   const keyboardRef = useRef<HTMLDivElement>(null);
-  const functionsRef = useRef<HTMLDivElement>(null);
 
-  // Get context
   const mathContext = useMathContext();
-  log('MathKeyboard', 'context retrieved', { mathContext, hasContext: !!mathContext });
+
+  /** Send LaTeX (or a command token) to the active input. */
+  const insert = useCallback(
+    (latex: string) => {
+      mathContext?.insertAtCursor(latex);
+    },
+    [mathContext]
+  );
 
   /**
    * Toggle keyboard visibility
@@ -86,44 +81,15 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
    */
   const handleButtonClick = useCallback(
     (button: ButtonConfig) => {
-      log('MathKeyboard', 'handleButtonClick', {
-        latex: button.latex,
-        type: button.type,
-        activeInputId: mathContext?.activeInputId,
-        hasMathContext: !!mathContext
-      });
-
-      // Handle dual-character buttons
+      // Dual-character buttons insert their primary or secondary character
+      // depending on shift state.
       if (button.dualChar) {
         const { primaryLatex, secondaryLatex } = button.dualChar;
-        const activeLatex = isShiftActive ? secondaryLatex : primaryLatex;
-        log('MathKeyboard', 'dual-char button', { primaryLatex, secondaryLatex, activeLatex, isShiftActive });
-
-        // Handle SUBSCRIPT/SUPERSCRIPT actions
-        if (activeLatex === 'SUBSCRIPT') {
-          if (mathContext) {
-            mathContext.insertAtCursor('SUBSCRIPT_BLOCK');
-          }
-          return;
-        }
-        if (activeLatex === 'SUPERSCRIPT') {
-          if (mathContext) {
-            mathContext.insertAtCursor('SUPERSCRIPT_BLOCK');
-          }
-          return;
-        }
-
-        // Insert the active character's LaTeX
-        if (mathContext) {
-          log('MathKeyboard', 'inserting activeLatex via context', { activeLatex });
-          mathContext.insertAtCursor(activeLatex);
-        } else {
-          log('MathKeyboard', 'WARNING: No mathContext for dual-char insertion');
-        }
+        insert(isShiftActive ? secondaryLatex : primaryLatex);
         return;
       }
 
-      // Handle special actions
+      // Special action buttons
       switch (button.latex) {
         case 'ABC_MODE':
           setKeyboardMode('abc');
@@ -137,127 +103,78 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
           setIsShiftActive((prev) => !prev);
           return;
         case 'SUBSCRIPT':
-          // Insert subscript block and position cursor inside it
-          if (mathContext) {
-            mathContext.insertAtCursor('SUBSCRIPT_BLOCK');
-          }
+          insert('SUBSCRIPT_BLOCK');
           return;
         case 'SUPERSCRIPT':
-          // Insert superscript block and position cursor inside it
-          if (mathContext) {
-            mathContext.insertAtCursor('SUPERSCRIPT_BLOCK');
-          }
+          insert('SUPERSCRIPT_BLOCK');
           return;
         case 'FUNCTIONS':
           setIsFunctionsOpen((prev) => !prev);
           return;
         case 'SPEAK':
-          // No functionality, just for show
+          // Decorative only, mirroring the Desmos layout
           return;
         case 'ARROW_LEFT':
-          // Use context to send arrow left command to active input
-          log('MathKeyboard', 'ARROW_LEFT - sending via context');
-          if (mathContext) {
-            mathContext.insertAtCursor('ARROW_LEFT');
-          }
-          return;
         case 'ARROW_RIGHT':
-          // Use context to send arrow right command to active input
-          log('MathKeyboard', 'ARROW_RIGHT - sending via context');
-          if (mathContext) {
-            mathContext.insertAtCursor('ARROW_RIGHT');
-          }
-          return;
         case 'BACKSPACE':
-          // Use context to send backspace command to active input
-          log('MathKeyboard', 'BACKSPACE - sending via context');
-          if (mathContext) {
-            mathContext.insertAtCursor('BACKSPACE');
-          }
-          return;
         case 'ENTER':
-          // Blur the active input (unfocus) - this is handled specially
-          log('MathKeyboard', 'ENTER - sending blur command');
-          if (mathContext) {
-            mathContext.insertAtCursor('ENTER');
-          }
+          insert(button.latex);
           return;
         default:
           break;
       }
 
-      // Insert LaTeX at cursor
-      if (mathContext) {
-        log('MathKeyboard', 'inserting standard latex via context', { latex: button.latex });
-        mathContext.insertAtCursor(button.latex);
-      } else {
-        log('MathKeyboard', 'WARNING: No mathContext for standard insertion', { latex: button.latex });
-      }
+      insert(button.latex);
 
-      // Reset shift after typing a letter
+      // Like a physical keyboard, shift turns off after typing one letter.
       if (button.type === 'letter' && isShiftActive) {
         setIsShiftActive(false);
       }
     },
-    [mathContext, isShiftActive]
+    [insert, isShiftActive]
   );
 
   /**
-   * Handle function button click
-   * Clicking a function closes only the functions panel, not the keyboard
+   * Handle function button click.
+   * Inserting a function closes only the functions panel, not the keyboard.
    */
   const handleFunctionClick = useCallback(
     (latex: string) => {
-      log('MathKeyboard', 'handleFunctionClick', {
-        latex,
-        activeInputId: mathContext?.activeInputId,
-        hasMathContext: !!mathContext
-      });
-      if (mathContext) {
-        mathContext.insertAtCursor(latex);
-      } else {
-        log('MathKeyboard', 'WARNING: No mathContext for function insertion');
-      }
-      // Close only the functions panel, keyboard stays open
+      insert(latex);
       setIsFunctionsOpen(false);
     },
-    [mathContext]
+    [insert]
   );
 
   /**
-   * Handle click outside to close keyboard
+   * Close the keyboard when clicking/tapping outside it (but not on an input).
    */
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!isVisible) return;
+    if (!isVisible) return;
 
+    const handlePointerDownOutside = (event: PointerEvent) => {
       const target = event.target as HTMLElement;
-
-      // Check if click is inside keyboard
       if (keyboardRef.current?.contains(target)) return;
-
-      // Check if click is on a math input
       if (target.closest('.mathex-input')) return;
 
-      // Close keyboard
       setIsVisible(false);
       setIsFunctionsOpen(false);
       onVisibilityChange?.(false);
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('pointerdown', handlePointerDownOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('pointerdown', handlePointerDownOutside);
     };
   }, [isVisible, onVisibilityChange]);
 
   /**
-   * Prevent focus stealing - CRITICAL for keyboard to work properly
-   * This prevents the button click from moving focus away from the MathInput
+   * Prevent keyboard buttons from stealing focus from the active MathInput.
+   * Cancelling pointerdown stops the focus change (and the compatibility
+   * mousedown) on both mouse and touch, while click still fires.
    */
-  const preventFocusLoss = useCallback((e: React.MouseEvent) => {
+  const preventFocusLoss = useCallback((e: React.PointerEvent) => {
     e.preventDefault();
-    log('MathKeyboard', 'preventFocusLoss - mousedown prevented');
   }, []);
 
   /**
@@ -282,23 +199,32 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
       .filter(Boolean)
       .join(' ');
 
-    // Render dual-character buttons with blur/emphasis styling
+    const sharedProps = {
+      className: innerClasses,
+      onClick: () => handleButtonClick(button),
+      onPointerDown: preventFocusLoss,
+      type: 'button' as const,
+      title: button.description,
+      'aria-pressed': button.latex === 'SHIFT' ? isShiftActive : undefined,
+      'aria-expanded':
+        button.latex === 'FUNCTIONS' ? isFunctionsOpen : undefined,
+    };
+
+    // Dual-character buttons show both characters; the inactive one is dimmed.
     if (button.dualChar) {
       const { primary, secondary } = button.dualChar;
       return (
         <div key={index} className={buttonClasses}>
-          <button
-            className={innerClasses}
-            onClick={() => handleButtonClick(button)}
-            onMouseDown={preventFocusLoss}
-            onTouchStart={preventFocusLoss as any}
-            type="button"
-          >
+          <button {...sharedProps}>
             <span className="dcg-keypad-btn-content dcg-dual-char">
-              <span className={`dcg-dual-primary ${isShiftActive ? 'dcg-blurred' : 'dcg-clear'}`}>
+              <span
+                className={`dcg-dual-primary ${isShiftActive ? 'dcg-blurred' : 'dcg-clear'}`}
+              >
                 {primary}
               </span>
-              <span className={`dcg-dual-secondary ${isShiftActive ? 'dcg-clear' : 'dcg-blurred'}`}>
+              <span
+                className={`dcg-dual-secondary ${isShiftActive ? 'dcg-clear' : 'dcg-blurred'}`}
+              >
                 {secondary}
               </span>
             </span>
@@ -309,13 +235,7 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
 
     return (
       <div key={index} className={buttonClasses}>
-        <button
-          className={innerClasses}
-          onClick={() => handleButtonClick(button)}
-          onMouseDown={preventFocusLoss}
-          onTouchStart={preventFocusLoss as any}
-          type="button"
-        >
+        <button {...sharedProps}>
           <span className="dcg-keypad-btn-content">{button.display}</span>
         </button>
       </div>
@@ -328,7 +248,6 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
   const renderDefaultKeyboard = () => (
     <div className="dcg-basic-keypad dcg-default-mode">
       <div className="dcg-audio-keypad-container">
-        {/* Left section */}
         <div className="dcg-audio-keypad-column dcg-left-section">
           {defaultLeftSection.map((row, rowIndex) => (
             <div key={rowIndex} className="dcg-keypad-row">
@@ -337,7 +256,6 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
           ))}
         </div>
 
-        {/* Middle section (number pad) */}
         <div className="dcg-audio-keypad-column dcg-middle-section">
           {defaultMiddleSection.map((row, rowIndex) => (
             <div key={rowIndex} className="dcg-keypad-row">
@@ -346,7 +264,6 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
           ))}
         </div>
 
-        {/* Right section (functions, navigation) */}
         <div className="dcg-audio-keypad-column dcg-right-section">
           {defaultRightSection.map((row, rowIndex) => (
             <div key={rowIndex} className="dcg-keypad-row">
@@ -367,7 +284,10 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
     return (
       <div className="dcg-basic-keypad dcg-abc-mode">
         {rows.map((row, rowIndex) => (
-          <div key={rowIndex} className={`dcg-keypad-row dcg-abc-row-${rowIndex}`}>
+          <div
+            key={rowIndex}
+            className={`dcg-keypad-row dcg-abc-row-${rowIndex}`}
+          >
             {row.map((button, btnIndex) => renderButton(button, btnIndex))}
           </div>
         ))}
@@ -380,7 +300,6 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
    */
   const renderFunctionsPanel = () => (
     <div
-      ref={functionsRef}
       className={`dcg-functions-popover ${isFunctionsOpen ? 'dcg-visible' : ''}`}
     >
       <div className="dcg-popover-interior">
@@ -389,16 +308,20 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
             <div className="dcg-section-heading">{category.name}</div>
             <div className="dcg-keypad-keys-buttons">
               {category.functions.map((func, index) => (
-                <div key={index} className="dcg-keypad-btn-container dcg-function-btn">
+                <div
+                  key={index}
+                  className="dcg-keypad-btn-container dcg-function-btn"
+                >
                   <button
                     className="dcg-keypad-btn dcg-btn-white"
                     onClick={() => handleFunctionClick(func.latex)}
-                    onMouseDown={preventFocusLoss}
-                    onTouchStart={preventFocusLoss as any}
+                    onPointerDown={preventFocusLoss}
                     title={func.description}
                     type="button"
                   >
-                    <span className="dcg-keypad-btn-content">{func.display}</span>
+                    <span className="dcg-keypad-btn-content">
+                      {func.display}
+                    </span>
                   </button>
                 </div>
               ))}
@@ -418,12 +341,10 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
         className="dcg-show-keypad dcg-btn-light-gray"
         onClick={toggleKeyboard}
         type="button"
-        aria-label={isVisible ? 'Hide keyboard' : 'Show keyboard'}
+        aria-label="Show keyboard"
       >
         <span className="dcg-icon-keyboard">⌨</span>
-        <span className={`dcg-icon-caret ${isVisible ? 'dcg-icon-caret-down' : 'dcg-icon-caret-up'}`}>
-          {isVisible ? '▼' : '▲'}
-        </span>
+        <span className="dcg-icon-caret dcg-icon-caret-up">▲</span>
       </button>
     </div>
   );
@@ -436,6 +357,7 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
       <button
         className="dcg-minimize-keypad dcg-btn-light-gray"
         onClick={toggleKeyboard}
+        onPointerDown={preventFocusLoss}
         type="button"
         aria-label="Hide keyboard"
       >
@@ -451,24 +373,20 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
       className={`dcg-keypad ${isVisible ? 'dcg-visible' : 'dcg-hidden'} ${className}`}
       style={style}
     >
-      {/* Toggle button - always visible at bottom-left when keyboard is hidden */}
       {!isVisible && renderToggleButton()}
 
-      {/* Main keyboard container */}
       {isVisible && (
         <div className="dcg-keys-container">
-          {/* Minimize button */}
           {renderMinimizeButton()}
 
-          {/* Keys background */}
           <div className="dcg-keys-background">
             <div className="dcg-keys">
-              {/* Render current keyboard mode */}
-              {keyboardMode === 'default' ? renderDefaultKeyboard() : renderAbcKeyboard()}
+              {keyboardMode === 'default'
+                ? renderDefaultKeyboard()
+                : renderAbcKeyboard()}
             </div>
           </div>
 
-          {/* Functions panel */}
           {renderFunctionsPanel()}
         </div>
       )}

@@ -1,13 +1,16 @@
-import React, { createContext, useContext, useState, useCallback, useRef, type ReactNode } from 'react';
+import React, {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  MathContext,
+  type InputUpdateCallback,
+  type MathContextValue,
+} from './MathContext';
 import type { ThemeConfig } from '../../types';
-
-// Debug logging helper
-const DEBUG = false;
-const log = (component: string, action: string, data?: any) => {
-  if (DEBUG) {
-    console.log(`[${component}] ${action}`, data !== undefined ? data : '');
-  }
-};
 
 /**
  * Props for the MathProvider component
@@ -17,50 +20,50 @@ export interface MathProviderProps {
   children: ReactNode;
   /** Theme configuration (light, dark, or custom) */
   theme?: 'light' | 'dark' | ThemeConfig;
-  /** Global configuration options */
+  /** Global configuration options (reserved for future use) */
   config?: {
     /** Default keyboard mode */
     defaultKeyboardMode?: 'basic' | 'calculus' | 'abc';
     /** KaTeX rendering options */
-    katexOptions?: any;
+    katexOptions?: Record<string, unknown>;
   };
 }
 
 /**
- * Input registration callback type
+ * Maps a custom ThemeConfig to the CSS variables used by the components.
+ * Only variables that are actually configured are emitted, so everything
+ * else falls back to the light-theme defaults.
  */
-export type InputUpdateCallback = (latex: string) => void;
+function buildThemeStyle(theme: ThemeConfig): React.CSSProperties {
+  const { colors = {}, sizing = {}, spacing = {} } = theme;
+  const vars: Record<string, string | undefined> = {
+    '--math-primary-color': colors.primary,
+    '--dcg-accent-color': colors.primary,
+    '--math-background': colors.background,
+    '--dcg-custom-background-color': colors.background,
+    '--math-text-color': colors.text,
+    '--dcg-custom-text-color': colors.text,
+    '--math-border-color': colors.border,
+    '--math-bg-hover': colors.buttonHover,
+    '--math-error-bg': colors.error,
+    '--math-font-size': sizing.fontSize,
+    '--math-button-width': sizing.buttonWidth,
+    '--math-button-height': sizing.buttonHeight,
+    '--math-button-gap': spacing.buttonGap,
+    '--math-section-gap': spacing.sectionGap,
+  };
 
-/**
- * Context value shape
- */
-interface MathContextValue {
-  activeInputId: string | null;
-  setActiveInput: (id: string) => void;
-  insertAtCursor: (latex: string) => void;
-  registerInput: (id: string, updateCallback: InputUpdateCallback) => void;
-  unregisterInput: (id: string) => void;
-  theme: 'light' | 'dark' | ThemeConfig;
+  const style: Record<string, string> = {};
+  for (const [name, value] of Object.entries(vars)) {
+    if (value) style[name] = value;
+  }
+  return style as React.CSSProperties;
 }
-
-/**
- * Context for sharing state between MathInput and MathKeyboard
- */
-const MathContext = createContext<MathContextValue | undefined>(undefined);
-
-/**
- * Hook to access the math context
- * Optional - returns undefined if not within a provider
- */
-export const useMathContext = () => {
-  return useContext(MathContext);
-};
 
 /**
  * MathProvider - Context provider for Mathex components
  *
  * Manages global state and communication between MathInput and MathKeyboard.
- * Components will work automatically even without explicit MathProvider wrapping.
  *
  * @component
  * @example
@@ -75,91 +78,73 @@ export const MathProvider: React.FC<MathProviderProps> = ({
   children,
   theme = 'light',
 }) => {
-  // State for tracking active input
   const [activeInputId, setActiveInputId] = useState<string | null>(null);
 
-  // Ref to access activeInputId in callbacks without causing re-renders
+  // Mirror of activeInputId for use inside stable callbacks, so that
+  // insertAtCursor never goes stale and the context value rarely changes.
   const activeInputIdRef = useRef<string | null>(null);
-  activeInputIdRef.current = activeInputId;
 
-  // Registry of input update callbacks
+  // Insertion callbacks of every mounted input, keyed by input id.
   const inputCallbacksRef = useRef<Map<string, InputUpdateCallback>>(new Map());
 
-  /**
-   * Register an input with its update callback
-   */
-  const registerInput = useCallback((id: string, updateCallback: InputUpdateCallback) => {
-    log('MathProvider', 'registerInput', { id, totalRegistered: inputCallbacksRef.current.size + 1 });
-    inputCallbacksRef.current.set(id, updateCallback);
-  }, []);
+  const registerInput = useCallback(
+    (id: string, updateCallback: InputUpdateCallback) => {
+      inputCallbacksRef.current.set(id, updateCallback);
+    },
+    []
+  );
 
-  /**
-   * Unregister an input
-   */
   const unregisterInput = useCallback((id: string) => {
-    log('MathProvider', 'unregisterInput', { id, totalRemaining: inputCallbacksRef.current.size - 1 });
     inputCallbacksRef.current.delete(id);
+    if (activeInputIdRef.current === id) {
+      activeInputIdRef.current = null;
+    }
     setActiveInputId((current) => (current === id ? null : current));
   }, []);
 
-  /**
-   * Set the active input (called when an input receives focus)
-   * NOTE: No dependencies needed - we just call the setter
-   */
   const setActiveInput = useCallback((id: string) => {
-    log('MathProvider', 'setActiveInput', { id });
+    activeInputIdRef.current = id;
     setActiveInputId(id);
   }, []);
 
-  /**
-   * Insert LaTeX at the cursor position of the active input
-   * NOTE: Uses ref to access activeInputId to avoid dependency that causes context churn
-   */
-  const insertAtCursor = useCallback(
-    (latex: string) => {
-      const currentActiveId = activeInputIdRef.current;
-      log('MathProvider', 'insertAtCursor called', {
-        latex,
-        activeInputId: currentActiveId,
-        hasCallback: currentActiveId ? inputCallbacksRef.current.has(currentActiveId) : false,
-        registeredInputs: Array.from(inputCallbacksRef.current.keys())
-      });
+  const insertAtCursor = useCallback((latex: string) => {
+    const activeId = activeInputIdRef.current;
+    if (!activeId) return;
+    inputCallbacksRef.current.get(activeId)?.(latex);
+  }, []);
 
-      if (!currentActiveId) {
-        log('MathProvider', 'WARNING: No active input to insert LaTeX into');
-        console.warn('No active input to insert LaTeX into');
-        return;
-      }
-
-      const updateCallback = inputCallbacksRef.current.get(currentActiveId);
-      if (updateCallback) {
-        log('MathProvider', 'Calling update callback for active input', { activeInputId: currentActiveId, latex });
-        // Pass the command/latex to the input handler
-        updateCallback(latex);
-      } else {
-        log('MathProvider', 'ERROR: No callback found for activeInputId', { activeInputId: currentActiveId });
-      }
-    },
-    [] // Empty deps - uses refs to access current values
+  const contextValue = useMemo<MathContextValue>(
+    () => ({
+      activeInputId,
+      setActiveInput,
+      insertAtCursor,
+      registerInput,
+      unregisterInput,
+      theme,
+    }),
+    [
+      activeInputId,
+      setActiveInput,
+      insertAtCursor,
+      registerInput,
+      unregisterInput,
+      theme,
+    ]
   );
 
-  const contextValue: MathContextValue = {
-    activeInputId,
-    setActiveInput,
-    insertAtCursor,
-    registerInput,
-    unregisterInput,
-    theme,
-  };
-
-  // Determine theme attribute value (support both string and custom ThemeConfig)
-  const themeAttr = typeof theme === 'string' ? theme : 'custom';
-
-  log('MathProvider', 'rendering with contextValue', { activeInputId, registeredInputs: Array.from(inputCallbacksRef.current.keys()) });
+  const isNamedTheme = typeof theme === 'string';
+  const themeStyle = useMemo(
+    () => (isNamedTheme ? undefined : buildThemeStyle(theme as ThemeConfig)),
+    [isNamedTheme, theme]
+  );
 
   return (
     <MathContext.Provider value={contextValue}>
-      <div data-theme={themeAttr} className="mathex-provider">
+      <div
+        data-theme={isNamedTheme ? (theme as string) : 'custom'}
+        className="mathex-provider"
+        style={themeStyle}
+      >
         {children}
       </div>
     </MathContext.Provider>

@@ -7,10 +7,21 @@
 // Component exports
 export { MathInput } from './components/MathInput/MathInput';
 export { MathKeyboard } from './components/MathKeyboard/MathKeyboard';
-export { MathProvider, useMathContext } from './components/MathProvider/MathProvider';
+export { MathProvider } from './components/MathProvider/MathProvider';
+export { useMathContext } from './components/MathProvider/MathContext';
 
 // Type exports
 export type { MathInputProps } from './components/MathInput/MathInput';
 export type { MathKeyboardProps } from './components/MathKeyboard/MathKeyboard';
 export type { MathProviderProps } from './components/MathProvider/MathProvider';
-export type { KeyboardMode, ButtonConfig, FunctionCategory, FunctionConfig, ThemeConfig } from './types';
+export type {
+  MathContextValue,
+  InputUpdateCallback,
+} from './components/MathProvider/MathContext';
+export type {
+  KeyboardMode,
+  ButtonConfig,
+  FunctionCategory,
+  FunctionConfig,
+  ThemeConfig,
+} from './types';
