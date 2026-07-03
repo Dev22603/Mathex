@@ -7,28 +7,28 @@
    CSS Variables
    ============================================ */
 :root {
-  --dcg-accent-color: #2f72dc;
-  --dcg-accent-color-shaded-10: #2457a8;
-  --dcg-accent-color-shaded-20: #193d75;
-  --dcg-custom-background-color: #fff;
-  --dcg-custom-background-color-shaded: #eff2f3;
-  --dcg-custom-text-color: #000;
+  --mathex-kb-accent-color: #2f72dc;
+  --mathex-kb-accent-color-shaded-10: #2457a8;
+  --mathex-kb-accent-color-shaded-20: #193d75;
+  --mathex-kb-custom-background-color: #fff;
+  --mathex-kb-custom-background-color-shaded: #eff2f3;
+  --mathex-kb-custom-text-color: #000;
 }
 
 /* Dark theme overrides for keyboard */
 [data-theme='dark'] {
-  --dcg-accent-color: #5b9cff;
-  --dcg-accent-color-shaded-10: #4a8ae8;
-  --dcg-accent-color-shaded-20: #3978d1;
-  --dcg-custom-background-color: #2d2d2d;
-  --dcg-custom-background-color-shaded: #1e1e1e;
-  --dcg-custom-text-color: #ffffff;
+  --mathex-kb-accent-color: #5b9cff;
+  --mathex-kb-accent-color-shaded-10: #4a8ae8;
+  --mathex-kb-accent-color-shaded-20: #3978d1;
+  --mathex-kb-custom-background-color: #2d2d2d;
+  --mathex-kb-custom-background-color-shaded: #1e1e1e;
+  --mathex-kb-custom-text-color: #ffffff;
 }
 
 /* ============================================
    Main Keyboard Container
    ============================================ */
-.dcg-keypad {
+.mathex-kb-keypad {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -42,26 +42,26 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.dcg-keypad.dcg-hidden {
+.mathex-kb-keypad.mathex-kb-hidden {
   pointer-events: none;
 }
 
-.dcg-keypad.dcg-hidden .dcg-show-keypad-container {
+.mathex-kb-keypad.mathex-kb-hidden .mathex-kb-show-keypad-container {
   pointer-events: auto;
 }
 
 /* ============================================
    Toggle Button (Show/Hide Keyboard)
    ============================================ */
-.dcg-show-keypad-container {
+.mathex-kb-show-keypad-container {
   z-index: 6;
   position: fixed;
   bottom: 5px;
   left: 5px;
-  animation: dcg-fadeIn-show-keypad 0.6s;
+  animation: mathex-kb-fadeIn-show-keypad 0.6s;
 }
 
-.dcg-show-keypad {
+.mathex-kb-show-keypad {
   padding: 4px 14px;
   display: flex;
   align-items: center;
@@ -76,23 +76,23 @@
   transition: background 0.2s;
 }
 
-.dcg-show-keypad:hover {
+.mathex-kb-show-keypad:hover {
   background: #ededed;
   border-color: #bbb;
 }
 
-.dcg-show-keypad:active {
+.mathex-kb-show-keypad:active {
   background: #e0e0e0;
   border-color: #949494;
   box-shadow: none;
 }
 
-.dcg-icon-keyboard {
+.mathex-kb-icon-keyboard {
   font-size: 175%;
   line-height: 1;
 }
 
-.dcg-icon-caret {
+.mathex-kb-icon-caret {
   font-size: 75%;
   line-height: 2rem;
 }
@@ -100,14 +100,14 @@
 /* ============================================
    Minimize Button (When keyboard is visible)
    ============================================ */
-.dcg-minimize-keypad-container {
+.mathex-kb-minimize-keypad-container {
   position: absolute;
   top: -2.5rem;
   left: -1px;
   z-index: 10;
 }
 
-.dcg-minimize-keypad {
+.mathex-kb-minimize-keypad {
   padding: 0.25rem 1.25rem;
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
@@ -126,12 +126,12 @@
   transition: background 0.2s;
 }
 
-.dcg-minimize-keypad:hover {
+.mathex-kb-minimize-keypad:hover {
   background: #ededed;
   border-color: #bbb;
 }
 
-.dcg-minimize-keypad:active {
+.mathex-kb-minimize-keypad:active {
   background: #e0e0e0;
   border-color: #949494;
   box-shadow: none;
@@ -140,19 +140,19 @@
 /* ============================================
    Keys Container
    ============================================ */
-.dcg-keys-container {
+.mathex-kb-keys-container {
   position: relative;
   width: 100%;
-  animation: dcg-slideUp 0.3s ease-out;
+  animation: mathex-kb-slideUp 0.3s ease-out;
 }
 
-.dcg-keys-background {
-  background: var(--dcg-custom-background-color, #f5f5f5);
+.mathex-kb-keys-background {
+  background: var(--mathex-kb-custom-background-color, #f5f5f5);
   border-top: 1px solid #ccc;
   padding: 8px 0;
 }
 
-.dcg-keys {
+.mathex-kb-keys {
   position: relative;
   width: 100%;
   max-width: 835px;
@@ -163,40 +163,40 @@
 /* ============================================
    Basic Keypad Layout
    ============================================ */
-.dcg-basic-keypad {
+.mathex-kb-basic-keypad {
   display: flex;
   justify-content: center;
 }
 
-.dcg-audio-keypad-container {
+.mathex-kb-audio-keypad-container {
   display: flex;
   flex: 1;
   justify-content: center;
   gap: 4px;
 }
 
-.dcg-audio-keypad-column {
+.mathex-kb-audio-keypad-column {
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
-.dcg-left-section {
+.mathex-kb-left-section {
   min-width: 240px;
 }
 
-.dcg-middle-section {
+.mathex-kb-middle-section {
   min-width: 240px;
 }
 
-.dcg-right-section {
+.mathex-kb-right-section {
   min-width: 160px;
 }
 
 /* ============================================
    Keypad Row
    ============================================ */
-.dcg-keypad-row {
+.mathex-kb-keypad-row {
   display: flex;
   justify-content: center;
   gap: 0;
@@ -205,18 +205,18 @@
 /* ============================================
    Button Container
    ============================================ */
-.dcg-keypad-btn-container {
+.mathex-kb-keypad-btn-container {
   position: relative;
   width: var(--math-button-width, 60px);
   height: var(--math-button-height, 50px);
   flex-shrink: 0;
 }
 
-.dcg-keypad-btn-container.dcg-wide {
+.mathex-kb-keypad-btn-container.mathex-kb-wide {
   width: 75px;
 }
 
-.dcg-keypad-btn-container.dcg-extra-wide {
+.mathex-kb-keypad-btn-container.mathex-kb-extra-wide {
   width: 100%;
   min-width: 140px;
 }
@@ -224,7 +224,7 @@
 /* ============================================
    Button Base Styles
    ============================================ */
-.dcg-keypad-btn {
+.mathex-kb-keypad-btn {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -246,7 +246,7 @@
   user-select: none;
 }
 
-.dcg-keypad-btn-content {
+.mathex-kb-keypad-btn-content {
   text-align: center;
   flex: 1;
   pointer-events: none;
@@ -256,8 +256,8 @@
 /* ============================================
    White Button Style
    ============================================ */
-.dcg-keypad-btn.dcg-btn-white {
-  color: var(--dcg-custom-text-color, #000);
+.mathex-kb-keypad-btn.mathex-kb-btn-white {
+  color: var(--mathex-kb-custom-text-color, #000);
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.4),
     inset 0 -1px rgba(0, 0, 0, 0.02);
@@ -265,12 +265,12 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.dcg-keypad-btn.dcg-btn-white:hover {
+.mathex-kb-keypad-btn.mathex-kb-btn-white:hover {
   background: #f5f5f5;
   border-color: rgba(0, 0, 0, 0.15);
 }
 
-.dcg-keypad-btn.dcg-btn-white:active {
+.mathex-kb-keypad-btn.mathex-kb-btn-white:active {
   background: #ebebeb;
   border-color: rgba(0, 0, 0, 0.2);
   box-shadow: none;
@@ -279,7 +279,7 @@
 /* ============================================
    Light Gray Button Style (Numbers)
    ============================================ */
-.dcg-keypad-btn.dcg-btn-light-gray {
+.mathex-kb-keypad-btn.mathex-kb-btn-light-gray {
   color: #000;
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.25),
@@ -288,13 +288,13 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.dcg-keypad-btn.dcg-btn-light-gray:hover {
+.mathex-kb-keypad-btn.mathex-kb-btn-light-gray:hover {
   background: #ededed;
   border: 1px solid rgba(0, 0, 0, 0.13);
 }
 
-.dcg-keypad-btn.dcg-btn-light-gray:active,
-.dcg-keypad-btn.dcg-btn-light-gray.dcg-active {
+.mathex-kb-keypad-btn.mathex-kb-btn-light-gray:active,
+.mathex-kb-keypad-btn.mathex-kb-btn-light-gray.mathex-kb-active {
   background: #e0e0e0;
   border: 1px solid rgba(0, 0, 0, 0.15);
   box-shadow: none;
@@ -303,61 +303,61 @@
 /* ============================================
    Blue Button Style (Enter)
    ============================================ */
-.dcg-keypad-btn.dcg-btn-blue {
+.mathex-kb-keypad-btn.mathex-kb-btn-blue {
   color: #fff;
-  background: var(--dcg-accent-color, #2f72dc);
+  background: var(--mathex-kb-accent-color, #2f72dc);
   border: 1px solid transparent;
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.1),
     inset 0 -1px rgba(0, 0, 0, 0.04);
 }
 
-.dcg-keypad-btn.dcg-btn-blue:hover {
-  background: var(--dcg-accent-color-shaded-10, #2457a8);
+.mathex-kb-keypad-btn.mathex-kb-btn-blue:hover {
+  background: var(--mathex-kb-accent-color-shaded-10, #2457a8);
 }
 
-.dcg-keypad-btn.dcg-btn-blue:active {
-  background: var(--dcg-accent-color-shaded-20, #193d75);
+.mathex-kb-keypad-btn.mathex-kb-btn-blue:active {
+  background: var(--mathex-kb-accent-color-shaded-20, #193d75);
   box-shadow: none;
 }
 
 /* ============================================
    ABC Keyboard Layout
    ============================================ */
-.dcg-abc-mode {
+.mathex-kb-abc-mode {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 8px;
 }
 
-.dcg-abc-mode .dcg-keypad-row {
+.mathex-kb-abc-mode .mathex-kb-keypad-row {
   justify-content: center;
 }
 
 /* Row 2 offset for QWERTY layout */
-.dcg-abc-row-1 {
+.mathex-kb-abc-row-1 {
   padding-left: 20px;
 }
 
 /* Row 3 and 4 adjustments */
-.dcg-abc-row-2 .dcg-keypad-btn-container:first-child,
-.dcg-abc-row-2 .dcg-keypad-btn-container:last-child {
+.mathex-kb-abc-row-2 .mathex-kb-keypad-btn-container:first-child,
+.mathex-kb-abc-row-2 .mathex-kb-keypad-btn-container:last-child {
   width: 75px;
 }
 
-.dcg-abc-row-3 .dcg-keypad-btn-container:first-child {
+.mathex-kb-abc-row-3 .mathex-kb-keypad-btn-container:first-child {
   width: 100px;
 }
 
-.dcg-abc-row-3 .dcg-keypad-btn-container:last-child {
+.mathex-kb-abc-row-3 .mathex-kb-keypad-btn-container:last-child {
   width: 120px;
 }
 
 /* ============================================
    Functions Panel
    ============================================ */
-.dcg-functions-popover {
+.mathex-kb-functions-popover {
   position: absolute;
   right: 8px;
   top: -306px;
@@ -371,15 +371,15 @@
   z-index: 100;
 }
 
-.dcg-functions-popover.dcg-visible {
+.mathex-kb-functions-popover.mathex-kb-visible {
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
 }
 
-.dcg-popover-interior {
-  background-color: var(--dcg-custom-background-color, #fff);
-  color: var(--dcg-custom-text-color, #000);
+.mathex-kb-popover-interior {
+  background-color: var(--mathex-kb-custom-background-color, #fff);
+  color: var(--mathex-kb-custom-text-color, #000);
   padding: 0;
   width: 310px;
   height: 306px;
@@ -390,73 +390,73 @@
 }
 
 /* Scrollbar styling */
-.dcg-popover-interior::-webkit-scrollbar {
+.mathex-kb-popover-interior::-webkit-scrollbar {
   width: 8px;
 }
 
-.dcg-popover-interior::-webkit-scrollbar-track {
+.mathex-kb-popover-interior::-webkit-scrollbar-track {
   background: #f1f1f1;
   border-radius: 4px;
 }
 
-.dcg-popover-interior::-webkit-scrollbar-thumb {
+.mathex-kb-popover-interior::-webkit-scrollbar-thumb {
   background: #c1c1c1;
   border-radius: 4px;
 }
 
-.dcg-popover-interior::-webkit-scrollbar-thumb:hover {
+.mathex-kb-popover-interior::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
 
 /* ============================================
    Function Category Sections
    ============================================ */
-.dcg-keypad-keys-section {
+.mathex-kb-keypad-keys-section {
   border: 1px solid transparent;
 }
 
-.dcg-keypad-keys-section + .dcg-keypad-keys-section {
+.mathex-kb-keypad-keys-section + .mathex-kb-keypad-keys-section {
   margin-top: 8px;
 }
 
-.dcg-section-heading {
-  color: var(--dcg-custom-text-color, #666);
+.mathex-kb-section-heading {
+  color: var(--mathex-kb-custom-text-color, #666);
   text-transform: uppercase;
   font-size: 75%;
   text-align: left;
   padding: 5px 8px;
   position: sticky;
   top: 0;
-  background: var(--dcg-custom-background-color, #fff);
+  background: var(--mathex-kb-custom-background-color, #fff);
   z-index: 2;
   font-weight: 600;
   letter-spacing: 0.5px;
 }
 
-.dcg-keypad-keys-buttons {
+.mathex-kb-keypad-keys-buttons {
   display: flex;
   flex-wrap: wrap;
   margin-bottom: 7px;
 }
 
 /* Function button styling */
-.dcg-function-btn {
+.mathex-kb-function-btn {
   width: 33.3%;
   height: 42px;
   margin-bottom: -5px;
   overflow: hidden;
 }
 
-.dcg-function-btn .dcg-keypad-btn {
+.mathex-kb-function-btn .mathex-kb-keypad-btn {
   font-size: 80% !important;
   white-space: nowrap;
-  color: var(--dcg-custom-text-color, #000);
+  color: var(--mathex-kb-custom-text-color, #000);
 }
 
 /* ============================================
    Animations
    ============================================ */
-@keyframes dcg-fadeIn-show-keypad {
+@keyframes mathex-kb-fadeIn-show-keypad {
   from {
     opacity: 0;
   }
@@ -465,7 +465,7 @@
   }
 }
 
-@keyframes dcg-slideUp {
+@keyframes mathex-kb-slideUp {
   from {
     transform: translateY(100%);
     opacity: 0;
@@ -480,45 +480,45 @@
    Responsive Adjustments
    ============================================ */
 @media (max-width: 900px) {
-  .dcg-keypad-btn-container {
+  .mathex-kb-keypad-btn-container {
     width: 50px;
     height: 45px;
   }
 
-  .dcg-keypad-btn {
+  .mathex-kb-keypad-btn {
     font-size: 14px;
   }
 
-  .dcg-left-section,
-  .dcg-middle-section {
+  .mathex-kb-left-section,
+  .mathex-kb-middle-section {
     min-width: 200px;
   }
 
-  .dcg-right-section {
+  .mathex-kb-right-section {
     min-width: 120px;
   }
 }
 
 @media (max-width: 700px) {
-  .dcg-audio-keypad-container {
+  .mathex-kb-audio-keypad-container {
     flex-wrap: wrap;
   }
 
-  .dcg-keypad-btn-container {
+  .mathex-kb-keypad-btn-container {
     width: 45px;
     height: 40px;
   }
 
-  .dcg-keypad-btn {
+  .mathex-kb-keypad-btn {
     font-size: 13px;
   }
 
-  .dcg-functions-popover {
+  .mathex-kb-functions-popover {
     right: 4px;
     width: 280px;
   }
 
-  .dcg-popover-interior {
+  .mathex-kb-popover-interior {
     width: 280px;
   }
 }
@@ -526,122 +526,122 @@
 /* ============================================
    Disabled State
    ============================================ */
-.dcg-keypad-btn-container.dcg-disabled {
+.mathex-kb-keypad-btn-container.mathex-kb-disabled {
   opacity: 0.5;
   pointer-events: none;
 }
 
-.dcg-keypad-btn-container.dcg-disabled .dcg-keypad-btn {
+.mathex-kb-keypad-btn-container.mathex-kb-disabled .mathex-kb-keypad-btn {
   cursor: default;
 }
 
 /* ============================================
    Dual-Character Buttons (e.g., "! %", "[ ]")
    ============================================ */
-.dcg-dual-char {
+.mathex-kb-dual-char {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
 
-.dcg-dual-primary,
-.dcg-dual-secondary {
+.mathex-kb-dual-primary,
+.mathex-kb-dual-secondary {
   transition:
     opacity 0.15s ease,
     filter 0.15s ease;
 }
 
 /* Clear/active state - fully visible */
-.dcg-dual-primary.dcg-clear,
-.dcg-dual-secondary.dcg-clear {
+.mathex-kb-dual-primary.mathex-kb-clear,
+.mathex-kb-dual-secondary.mathex-kb-clear {
   opacity: 1;
   filter: none;
-  color: var(--dcg-custom-text-color, #000);
+  color: var(--mathex-kb-custom-text-color, #000);
 }
 
 /* Blurred/inactive state - faded */
-.dcg-dual-primary.dcg-blurred,
-.dcg-dual-secondary.dcg-blurred {
+.mathex-kb-dual-primary.mathex-kb-blurred,
+.mathex-kb-dual-secondary.mathex-kb-blurred {
   opacity: 0.35;
   filter: none;
-  color: var(--dcg-custom-text-color, #666);
+  color: var(--mathex-kb-custom-text-color, #666);
 }
 
 /* ============================================
    Dark Theme Button Overrides
    ============================================ */
-[data-theme='dark'] .dcg-show-keypad,
-[data-theme='dark'] .dcg-minimize-keypad {
+[data-theme='dark'] .mathex-kb-show-keypad,
+[data-theme='dark'] .mathex-kb-minimize-keypad {
   background: linear-gradient(#3d3d3d, #2d2d2d);
   border-color: #555555;
-  color: var(--dcg-custom-text-color);
+  color: var(--mathex-kb-custom-text-color);
 }
 
-[data-theme='dark'] .dcg-show-keypad:hover,
-[data-theme='dark'] .dcg-minimize-keypad:hover {
+[data-theme='dark'] .mathex-kb-show-keypad:hover,
+[data-theme='dark'] .mathex-kb-minimize-keypad:hover {
   background: #4d4d4d;
   border-color: #666666;
 }
 
-[data-theme='dark'] .dcg-show-keypad:active,
-[data-theme='dark'] .dcg-minimize-keypad:active {
+[data-theme='dark'] .mathex-kb-show-keypad:active,
+[data-theme='dark'] .mathex-kb-minimize-keypad:active {
   background: #3d3d3d;
   border-color: #444444;
 }
 
-[data-theme='dark'] .dcg-keys-background {
-  background: var(--dcg-custom-background-color-shaded);
+[data-theme='dark'] .mathex-kb-keys-background {
+  background: var(--mathex-kb-custom-background-color-shaded);
   border-top-color: #444444;
 }
 
-[data-theme='dark'] .dcg-keypad-btn.dcg-btn-white {
+[data-theme='dark'] .mathex-kb-keypad-btn.mathex-kb-btn-white {
   background: linear-gradient(#3d3d3d, #2d2d2d);
   border-color: #555555;
-  color: var(--dcg-custom-text-color);
+  color: var(--mathex-kb-custom-text-color);
 }
 
-[data-theme='dark'] .dcg-keypad-btn.dcg-btn-white:hover {
+[data-theme='dark'] .mathex-kb-keypad-btn.mathex-kb-btn-white:hover {
   background: #4d4d4d;
   border-color: #666666;
 }
 
-[data-theme='dark'] .dcg-keypad-btn.dcg-btn-white:active {
+[data-theme='dark'] .mathex-kb-keypad-btn.mathex-kb-btn-white:active {
   background: #3d3d3d;
   border-color: #444444;
 }
 
-[data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray {
+[data-theme='dark'] .mathex-kb-keypad-btn.mathex-kb-btn-light-gray {
   background: linear-gradient(#444444, #3d3d3d);
   border-color: #555555;
-  color: var(--dcg-custom-text-color);
+  color: var(--mathex-kb-custom-text-color);
 }
 
-[data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray:hover {
+[data-theme='dark'] .mathex-kb-keypad-btn.mathex-kb-btn-light-gray:hover {
   background: #4d4d4d;
   border-color: #666666;
 }
 
-[data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray:active,
-[data-theme='dark'] .dcg-keypad-btn.dcg-btn-light-gray.dcg-active {
+[data-theme='dark'] .mathex-kb-keypad-btn.mathex-kb-btn-light-gray:active,
+[data-theme='dark'] .mathex-kb-keypad-btn.mathex-kb-btn-light-gray.mathex-kb-active {
   background: #3d3d3d;
   border-color: #444444;
 }
 
-[data-theme='dark'] .dcg-popover-interior {
-  background-color: var(--dcg-custom-background-color);
+[data-theme='dark'] .mathex-kb-popover-interior {
+  background-color: var(--mathex-kb-custom-background-color);
   border-color: #444444;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-[data-theme='dark'] .dcg-popover-interior::-webkit-scrollbar-track {
+[data-theme='dark'] .mathex-kb-popover-interior::-webkit-scrollbar-track {
   background: #1e1e1e;
 }
 
-[data-theme='dark'] .dcg-popover-interior::-webkit-scrollbar-thumb {
+[data-theme='dark'] .mathex-kb-popover-interior::-webkit-scrollbar-thumb {
   background: #555555;
 }
 
-[data-theme='dark'] .dcg-popover-interior::-webkit-scrollbar-thumb:hover {
+[data-theme='dark'] .mathex-kb-popover-interior::-webkit-scrollbar-thumb:hover {
   background: #666666;
 }

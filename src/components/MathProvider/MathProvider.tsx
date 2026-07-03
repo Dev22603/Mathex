@@ -38,11 +38,11 @@ function buildThemeStyle(theme: ThemeConfig): React.CSSProperties {
   const { colors = {}, sizing = {}, spacing = {} } = theme;
   const vars: Record<string, string | undefined> = {
     '--math-primary-color': colors.primary,
-    '--dcg-accent-color': colors.primary,
+    '--mathex-kb-accent-color': colors.primary,
     '--math-background': colors.background,
-    '--dcg-custom-background-color': colors.background,
+    '--mathex-kb-custom-background-color': colors.background,
     '--math-text-color': colors.text,
-    '--dcg-custom-text-color': colors.text,
+    '--mathex-kb-custom-text-color': colors.text,
     '--math-border-color': colors.border,
     '--math-bg-hover': colors.buttonHover,
     '--math-error-bg': colors.error,

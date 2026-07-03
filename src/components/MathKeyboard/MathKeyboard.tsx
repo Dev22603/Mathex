@@ -182,19 +182,19 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
    */
   const renderButton = (button: ButtonConfig, index: number) => {
     const buttonClasses = [
-      'dcg-keypad-btn-container',
-      button.size === 'wide' && 'dcg-wide',
-      button.size === 'extra-wide' && 'dcg-extra-wide',
+      'mathex-kb-keypad-btn-container',
+      button.size === 'wide' && 'mathex-kb-wide',
+      button.size === 'extra-wide' && 'mathex-kb-extra-wide',
     ]
       .filter(Boolean)
       .join(' ');
 
     const innerClasses = [
-      'dcg-keypad-btn',
-      button.style === 'blue' && 'dcg-btn-blue',
-      button.style === 'gray-light' && 'dcg-btn-light-gray',
-      button.style === 'white' && 'dcg-btn-white',
-      button.latex === 'SHIFT' && isShiftActive && 'dcg-active',
+      'mathex-kb-keypad-btn',
+      button.style === 'blue' && 'mathex-kb-btn-blue',
+      button.style === 'gray-light' && 'mathex-kb-btn-light-gray',
+      button.style === 'white' && 'mathex-kb-btn-white',
+      button.latex === 'SHIFT' && isShiftActive && 'mathex-kb-active',
     ]
       .filter(Boolean)
       .join(' ');
@@ -216,14 +216,14 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
       return (
         <div key={index} className={buttonClasses}>
           <button {...sharedProps}>
-            <span className="dcg-keypad-btn-content dcg-dual-char">
+            <span className="mathex-kb-keypad-btn-content mathex-kb-dual-char">
               <span
-                className={`dcg-dual-primary ${isShiftActive ? 'dcg-blurred' : 'dcg-clear'}`}
+                className={`mathex-kb-dual-primary ${isShiftActive ? 'mathex-kb-blurred' : 'mathex-kb-clear'}`}
               >
                 {primary}
               </span>
               <span
-                className={`dcg-dual-secondary ${isShiftActive ? 'dcg-clear' : 'dcg-blurred'}`}
+                className={`mathex-kb-dual-secondary ${isShiftActive ? 'mathex-kb-clear' : 'mathex-kb-blurred'}`}
               >
                 {secondary}
               </span>
@@ -236,7 +236,7 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
     return (
       <div key={index} className={buttonClasses}>
         <button {...sharedProps}>
-          <span className="dcg-keypad-btn-content">{button.display}</span>
+          <span className="mathex-kb-keypad-btn-content">{button.display}</span>
         </button>
       </div>
     );
@@ -246,27 +246,27 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
    * Render default keyboard (numbers + variables)
    */
   const renderDefaultKeyboard = () => (
-    <div className="dcg-basic-keypad dcg-default-mode">
-      <div className="dcg-audio-keypad-container">
-        <div className="dcg-audio-keypad-column dcg-left-section">
+    <div className="mathex-kb-basic-keypad mathex-kb-default-mode">
+      <div className="mathex-kb-audio-keypad-container">
+        <div className="mathex-kb-audio-keypad-column mathex-kb-left-section">
           {defaultLeftSection.map((row, rowIndex) => (
-            <div key={rowIndex} className="dcg-keypad-row">
+            <div key={rowIndex} className="mathex-kb-keypad-row">
               {row.map((button, btnIndex) => renderButton(button, btnIndex))}
             </div>
           ))}
         </div>
 
-        <div className="dcg-audio-keypad-column dcg-middle-section">
+        <div className="mathex-kb-audio-keypad-column mathex-kb-middle-section">
           {defaultMiddleSection.map((row, rowIndex) => (
-            <div key={rowIndex} className="dcg-keypad-row">
+            <div key={rowIndex} className="mathex-kb-keypad-row">
               {row.map((button, btnIndex) => renderButton(button, btnIndex))}
             </div>
           ))}
         </div>
 
-        <div className="dcg-audio-keypad-column dcg-right-section">
+        <div className="mathex-kb-audio-keypad-column mathex-kb-right-section">
           {defaultRightSection.map((row, rowIndex) => (
-            <div key={rowIndex} className="dcg-keypad-row">
+            <div key={rowIndex} className="mathex-kb-keypad-row">
               {row.map((button, btnIndex) => renderButton(button, btnIndex))}
             </div>
           ))}
@@ -282,11 +282,11 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
     const rows = isShiftActive ? getUppercaseAbcKeyboard() : abcKeyboardRows;
 
     return (
-      <div className="dcg-basic-keypad dcg-abc-mode">
+      <div className="mathex-kb-basic-keypad mathex-kb-abc-mode">
         {rows.map((row, rowIndex) => (
           <div
             key={rowIndex}
-            className={`dcg-keypad-row dcg-abc-row-${rowIndex}`}
+            className={`mathex-kb-keypad-row mathex-kb-abc-row-${rowIndex}`}
           >
             {row.map((button, btnIndex) => renderButton(button, btnIndex))}
           </div>
@@ -300,26 +300,26 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
    */
   const renderFunctionsPanel = () => (
     <div
-      className={`dcg-functions-popover ${isFunctionsOpen ? 'dcg-visible' : ''}`}
+      className={`mathex-kb-functions-popover ${isFunctionsOpen ? 'mathex-kb-visible' : ''}`}
     >
-      <div className="dcg-popover-interior">
+      <div className="mathex-kb-popover-interior">
         {functionCategories.map((category: FunctionCategory) => (
-          <div key={category.id} className="dcg-keypad-keys-section">
-            <div className="dcg-section-heading">{category.name}</div>
-            <div className="dcg-keypad-keys-buttons">
+          <div key={category.id} className="mathex-kb-keypad-keys-section">
+            <div className="mathex-kb-section-heading">{category.name}</div>
+            <div className="mathex-kb-keypad-keys-buttons">
               {category.functions.map((func, index) => (
                 <div
                   key={index}
-                  className="dcg-keypad-btn-container dcg-function-btn"
+                  className="mathex-kb-keypad-btn-container mathex-kb-function-btn"
                 >
                   <button
-                    className="dcg-keypad-btn dcg-btn-white"
+                    className="mathex-kb-keypad-btn mathex-kb-btn-white"
                     onClick={() => handleFunctionClick(func.latex)}
                     onPointerDown={preventFocusLoss}
                     title={func.description}
                     type="button"
                   >
-                    <span className="dcg-keypad-btn-content">
+                    <span className="mathex-kb-keypad-btn-content">
                       {func.display}
                     </span>
                   </button>
@@ -336,15 +336,15 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
    * Render toggle button (when keyboard is hidden)
    */
   const renderToggleButton = () => (
-    <div className="dcg-show-keypad-container">
+    <div className="mathex-kb-show-keypad-container">
       <button
-        className="dcg-show-keypad dcg-btn-light-gray"
+        className="mathex-kb-show-keypad mathex-kb-btn-light-gray"
         onClick={toggleKeyboard}
         type="button"
         aria-label="Show keyboard"
       >
-        <span className="dcg-icon-keyboard">⌨</span>
-        <span className="dcg-icon-caret dcg-icon-caret-up">▲</span>
+        <span className="mathex-kb-icon-keyboard">⌨</span>
+        <span className="mathex-kb-icon-caret mathex-kb-icon-caret-up">▲</span>
       </button>
     </div>
   );
@@ -353,16 +353,16 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
    * Render minimize button (when keyboard is visible)
    */
   const renderMinimizeButton = () => (
-    <div className="dcg-minimize-keypad-container">
+    <div className="mathex-kb-minimize-keypad-container">
       <button
-        className="dcg-minimize-keypad dcg-btn-light-gray"
+        className="mathex-kb-minimize-keypad mathex-kb-btn-light-gray"
         onClick={toggleKeyboard}
         onPointerDown={preventFocusLoss}
         type="button"
         aria-label="Hide keyboard"
       >
-        <span className="dcg-icon-keyboard">⌨</span>
-        <span className="dcg-icon-caret dcg-icon-caret-down">▼</span>
+        <span className="mathex-kb-icon-keyboard">⌨</span>
+        <span className="mathex-kb-icon-caret mathex-kb-icon-caret-down">▼</span>
       </button>
     </div>
   );
@@ -370,17 +370,17 @@ export const MathKeyboard: React.FC<MathKeyboardProps> = ({
   return (
     <div
       ref={keyboardRef}
-      className={`dcg-keypad ${isVisible ? 'dcg-visible' : 'dcg-hidden'} ${className}`}
+      className={`mathex-kb-keypad ${isVisible ? 'mathex-kb-visible' : 'mathex-kb-hidden'} ${className}`}
       style={style}
     >
       {!isVisible && renderToggleButton()}
 
       {isVisible && (
-        <div className="dcg-keys-container">
+        <div className="mathex-kb-keys-container">
           {renderMinimizeButton()}
 
-          <div className="dcg-keys-background">
-            <div className="dcg-keys">
+          <div className="mathex-kb-keys-background">
+            <div className="mathex-kb-keys">
               {keyboardMode === 'default'
                 ? renderDefaultKeyboard()
                 : renderAbcKeyboard()}

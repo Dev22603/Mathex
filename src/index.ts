@@ -6,6 +6,8 @@
 
 // Component exports
 export { MathInput } from './components/MathInput/MathInput';
+export { roundTripCheck } from './utils/roundTrip';
+export type { RoundTripResult } from './utils/roundTrip';
 export { MathKeyboard } from './components/MathKeyboard/MathKeyboard';
 export { MathProvider } from './components/MathProvider/MathProvider';
 export { useMathContext } from './components/MathProvider/MathContext';
