@@ -10,6 +10,11 @@ const getMathQuill = (): MathQuillInterface | null =>
     ? window.MathQuill.getInterface(2)
     : null;
 
+/** How often to re-check for `window.MathQuill` while it's still missing. */
+const MATHQUILL_POLL_INTERVAL_MS = 50;
+/** How long to keep polling before giving up and calling onError. */
+const MATHQUILL_POLL_TIMEOUT_MS = 5000;
+
 /**
  * Props for the MathInput component
  */
@@ -122,72 +127,101 @@ export const MathInput: React.FC<MathInputProps> = ({
     const container = containerRef.current;
     if (!container || mathFieldRef.current) return;
 
-    const MQ = getMathQuill();
-    if (!MQ) {
-      const error = new Error(
-        'Mathex: MathQuill is not loaded. Include the MathQuill (and jQuery) script tags in your HTML.'
-      );
-      latestRef.current.onError?.(error);
-      console.error(error.message);
-      return;
+    let pollTimer: ReturnType<typeof setInterval> | undefined;
+    let cleanupField: (() => void) | undefined;
+
+    const initMathField = (MQ: MathQuillInterface) => {
+      try {
+        const mathField = MQ.MathField(container, {
+          spaceBehavesLikeTab: true,
+          leftRightIntoCmdGoes: 'up',
+          restrictMismatchedBrackets: true,
+          autoCommands: 'pi theta sqrt sum prod int',
+          autoOperatorNames: 'sin cos tan sec csc cot sinh cosh tanh log ln',
+          handlers: {
+            edit: (field) => {
+              if (isSyncingRef.current) return;
+              const newLatex = field.latex();
+              if (!latestRef.current.isControlled) {
+                setUncontrolledValue(newLatex);
+              }
+              latestRef.current.onChange?.(newLatex);
+            },
+            enter: () => {
+              mathFieldRef.current?.blur();
+            },
+          },
+        });
+        mathFieldRef.current = mathField;
+
+        // Set the initial value without firing onChange.
+        isSyncingRef.current = true;
+        mathField.latex(latestRef.current.latex);
+        isSyncingRef.current = false;
+
+        // Track focus so the provider knows which input the keyboard targets.
+        const handleFocusIn = () => {
+          setIsFocused(true);
+          latestRef.current.mathContext?.setActiveInput(
+            latestRef.current.inputId
+          );
+        };
+        const handleFocusOut = () => setIsFocused(false);
+
+        container.addEventListener('focusin', handleFocusIn);
+        container.addEventListener('focusout', handleFocusOut);
+
+        if (autoFocus) {
+          mathField.focus();
+        }
+
+        cleanupField = () => {
+          container.removeEventListener('focusin', handleFocusIn);
+          container.removeEventListener('focusout', handleFocusOut);
+          mathField.revert();
+          mathFieldRef.current = null;
+        };
+      } catch (error) {
+        if (error instanceof Error) {
+          latestRef.current.onError?.(error);
+        }
+        console.error('Mathex: failed to initialize MathQuill:', error);
+      }
+    };
+
+    // MathQuill/jQuery are loaded as global script tags (see README
+    // "Prerequisites"). Under async/deferred script loading (e.g. Next.js
+    // `next/script`), they may not be defined yet on mount, so poll briefly
+    // instead of permanently failing on a single check.
+    const tryInit = () => {
+      const MQ = getMathQuill();
+      if (!MQ) return false;
+      initMathField(MQ);
+      return true;
+    };
+
+    if (!tryInit()) {
+      const startedAt = Date.now();
+      pollTimer = setInterval(() => {
+        if (tryInit()) {
+          clearInterval(pollTimer);
+          return;
+        }
+        if (Date.now() - startedAt >= MATHQUILL_POLL_TIMEOUT_MS) {
+          clearInterval(pollTimer);
+          const error = new Error(
+            'Mathex: MathQuill is not loaded. Include the MathQuill (and jQuery) script tags in your HTML.'
+          );
+          latestRef.current.onError?.(error);
+          console.error(error.message);
+        }
+      }, MATHQUILL_POLL_INTERVAL_MS);
     }
 
-    try {
-      const mathField = MQ.MathField(container, {
-        spaceBehavesLikeTab: true,
-        leftRightIntoCmdGoes: 'up',
-        restrictMismatchedBrackets: true,
-        autoCommands: 'pi theta sqrt sum prod int',
-        autoOperatorNames: 'sin cos tan sec csc cot sinh cosh tanh log ln',
-        handlers: {
-          edit: (field) => {
-            if (isSyncingRef.current) return;
-            const newLatex = field.latex();
-            if (!latestRef.current.isControlled) {
-              setUncontrolledValue(newLatex);
-            }
-            latestRef.current.onChange?.(newLatex);
-          },
-          enter: () => {
-            mathFieldRef.current?.blur();
-          },
-        },
-      });
-      mathFieldRef.current = mathField;
-
-      // Set the initial value without firing onChange.
-      isSyncingRef.current = true;
-      mathField.latex(latestRef.current.latex);
-      isSyncingRef.current = false;
-
-      // Track focus so the provider knows which input the keyboard targets.
-      const handleFocusIn = () => {
-        setIsFocused(true);
-        latestRef.current.mathContext?.setActiveInput(
-          latestRef.current.inputId
-        );
-      };
-      const handleFocusOut = () => setIsFocused(false);
-
-      container.addEventListener('focusin', handleFocusIn);
-      container.addEventListener('focusout', handleFocusOut);
-
-      if (autoFocus) {
-        mathField.focus();
-      }
-
-      return () => {
-        container.removeEventListener('focusin', handleFocusIn);
-        container.removeEventListener('focusout', handleFocusOut);
-        mathField.revert();
-        mathFieldRef.current = null;
-      };
-    } catch (error) {
-      if (error instanceof Error) {
-        latestRef.current.onError?.(error);
-      }
-      console.error('Mathex: failed to initialize MathQuill:', error);
-    }
+    return () => {
+      if (pollTimer) clearInterval(pollTimer);
+      cleanupField?.();
+    };
     // Intentionally mount-only: MathQuill must be created exactly once, and
     // all changing values are read through latestRef.
     // eslint-disable-next-line react-hooks/exhaustive-deps
